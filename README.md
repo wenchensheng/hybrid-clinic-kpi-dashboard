@@ -1,5 +1,7 @@
 # Hybrid Clinic KPI Dashboard: virtual vs in-person primary care
 
+[![CI](https://github.com/wenchensheng/hybrid-clinic-kpi-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/wenchensheng/hybrid-clinic-kpi-dashboard/actions/workflows/ci.yml)
+
 **A SQL + Python + GitHub Pages project that compares video, audio-only and in-person visits across a six-clinic primary care network on access, attendance, productivity and revenue, using CMS Medicare telehealth data for national context.**
 
 **[▶ Live dashboard](https://wenchensheng.github.io/hybrid-clinic-kpi-dashboard/)** · [Analysis notebook](notebooks/analysis.ipynb) · [KPI SQL](sql/kpi_queries.sql) · [Data quality report](reports/data_quality_report.md)
@@ -81,7 +83,9 @@ python run_all.py          # or: make all   (about 10 seconds)
 make test                  # data-quality, SQL and dashboard consistency tests
 make serve                 # open http://localhost:8000
 ```
-Optional headless-browser check and screenshots: `pip install -r requirements-dev.txt && python -m playwright install chromium && make screenshots`.
+`pytest` (and `make test`) builds the git-ignored pipeline outputs on a fresh clone if they are missing, so the smoke tests do not require a separate `python run_all.py` first.
+
+Optional headless-browser check and screenshots: `pip install -r requirements-dev.txt && python -m playwright install chromium && make screenshots`. Lint and unit tests for development: `pip install pytest ruff && ruff check src tests scripts && pytest -q`.
 
 **Publish the dashboard:** in the GitHub repo, go to *Settings → Pages → Deploy from branch → `main` / `docs`*.
 

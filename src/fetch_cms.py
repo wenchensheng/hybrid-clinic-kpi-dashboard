@@ -32,7 +32,7 @@ def download() -> bool:
         with urllib.request.urlopen(req, timeout=60) as r:
             RAW_FILE.write_bytes(r.read())
         return True
-    except Exception as exc:  # network not available, URL moved, etc.
+    except Exception as exc:  # noqa: BLE001  # network not available, URL moved, etc.
         print(f"[cms] download failed ({exc}); using committed subset {TIDY_FILE.relative_to(ROOT)}.\n"
               f"      If the URL moved, get the current CSV link from {CMS_PAGE}")
         return False

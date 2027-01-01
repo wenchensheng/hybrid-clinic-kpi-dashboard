@@ -10,7 +10,7 @@ install:
 data:           ## pipeline without executing the notebook
 	$(PY) run_all.py --skip-notebook
 
-test:           ## run tests (requires data from `make data`/`make all`)
+test:           ## run tests (builds pipeline outputs first if they are missing)
 	$(PY) -m unittest discover -s tests -v
 
 serve:          ## preview the dashboard at http://localhost:8000
