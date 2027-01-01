@@ -13,7 +13,7 @@ KPI_DIR = ROOT / "reports" / "kpi"
 
 
 def load_queries(path: Path = ROOT / "sql" / "kpi_queries.sql") -> dict[str, str]:
-    parts = re.split(r"^-- name:\s*(\w+)\s*$", path.read_text(), flags=re.M)
+    parts = re.split(r"^-- name:\s*(\w+)\s*$", path.read_text(), flags=re.MULTILINE)
     return {name: sql.strip() for name, sql in zip(parts[1::2], parts[2::2])}
 
 
